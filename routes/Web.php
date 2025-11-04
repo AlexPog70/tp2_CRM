@@ -5,12 +5,14 @@ namespace routes;
 use controllers\SampleWebController;
 use routes\base\Route;
 use utils\Template;
+use controllers\ClientController;
 
 class Web
 {
     function __construct()
     {
         $main = new SampleWebController();
+        $clientControleur = new \controllers\ClientController();
 
         // Appel la méthode « home » dans le contrôleur $main.
         Route::Add('/', [$main, 'home']);
@@ -23,8 +25,14 @@ class Web
             return Template::render('views/global/about.php');
         });
 
-        // Partie ajoutée - route avec paramètre
-        Route::Add('/client/{id}', [$main, 'client']);
+        // Partie ajoutée en premier - route avec paramètre
+        Route::Add('/client/{id}', [$clientControleur, 'fiche']);
+
+        // Partie ajoutée en deuxième - route pour la liste des clients
+        Route::Add('/', [$clientControleur, 'liste']);
+
+        // Partie ajoutée en troisième - route pour la fiche d'un client
+        Route::Add('/clients/fiche/{id}', [$clientControleur, 'fiche']);
 
         //        Exemple de limitation d'accès à une page en fonction de la SESSION.
         //        if (SessionHelpers::isLogin()) {

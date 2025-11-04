@@ -24,7 +24,7 @@ class Route
 
         Route::$routes[$path] = $callback;
     }
-
+    
     static function isActivePath($path, $returnPositive = true, $returnNegative = false): string
     {
         $target = Route::GetCurrentPath();
